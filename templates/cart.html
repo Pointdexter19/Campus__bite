@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🛒 Your Cart</h2>
+
+{% if cart %}
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item_id, item in cart.items() %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price * item.quantity }}</td>
+            <td>
+                <a href="/cart/remove/{{ item_id }}"
+                   class="btn btn-sm btn-outline-danger">✕</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr class="table-danger">
+            <td colspan="3"><strong>Total</strong></td>
+            <td colspan="2"><strong>₹{{ total }}</strong></td>
+        </tr>
+    </tfoot>
+</table>
+
+<hr>
+<h4>📦 Delivery Details</h4>
+<form method="POST" action="/order/place">
+    <div class="mb-3">
+        <label>Delivery Address (Hostel + Room No)</label>
+        <input type="text" name="delivery_address" class="form-control"
+               placeholder="e.g. Block A, Room 204"
+               value="{{ current_user.room_no or '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Payment Method</label>
+        <select name="payment_method" class="form-select" required>
+            <option value="COD">💵 Cash on Delivery</option>
+            <option value="UPI">📱 UPI</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-danger btn-lg w-100">
+        Place Order 🎉
+    </button>
+</form>
+
+{% else %}
+<div class="text-center py-5">
+    <h4>Your cart is empty! 😔</h4>
+    <a href="/stalls" class="btn btn-danger mt-3">Browse Stalls</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+    <h1>🍔 CampusBite</h1>
+    <p>Order food & groceries from your college food court!</p>
+    {% if not current_user.is_authenticated %}
+        <a href="/signup" class="btn btn-light btn-lg me-2 mt-3">Get Started</a>
+        <a href="/login" class="btn btn-outline-light btn-lg mt-3">Login</a>
+    {% else %}
+        <a href="/stalls" class="btn btn-light btn-lg mt-3">Browse Stalls 🍕</a>
+    {% endif %}
+</div>
+
+<div class="row text-center mt-2">
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow-sm">
+            <h2>🍕</h2>
+            <h5>Multiple Stalls</h5>
+            <p class="text-muted">Browse food, snacks, beverages & grocery stalls</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow-sm">
+            <h2>🛒</h2>
+            <h5>Easy Ordering</h5>
+            <p class="text-muted">Add items to cart and order in seconds</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 shadow-sm">
+            <h2>🚀</h2>
+            <h5>Fast Delivery</h5>
+            <p class="text-muted">Get food delivered to your hostel room</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+```
+
+---
+
+## 🌐 Step 7B — Deploy on Render (Free!)
+
+### What is Render?
+A free hosting platform — your app gets a real URL like `campusbite.onrender.com` that anyone can open! 🌍
+
+### Step 1 — Create these 2 files:
+
+**`requirements.txt`** (update it):
+```
+flask
+flask-sqlalchemy
+flask-login
+python-dotenv
+werkzeug
+gunicorn
+```
+
+**`Procfile`** (new file, no extension):
+```
+web: gunicorn run:app

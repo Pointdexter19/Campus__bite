@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">🍽️ Food Court Stalls</h2>
+
+{% if stalls %}
+<div class="row">
+    {% for stall in stalls %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ stall.name }}</h5>
+                <span class="badge bg-warning text-dark mb-2">{{ stall.category }}</span>
+                <p class="card-text text-muted">{{ stall.description }}</p>
+                <span class="badge bg-success">🟢 Open</span>
+            </div>
+            <div class="card-footer">
+                <a href="/stall/{{ stall.id }}" class="btn btn-danger w-100">View Menu</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <h4>No stalls open right now 😔</h4>
+    <p class="text-muted">Check back later!</p>
+</div>
+{% endif %}
+{% endblock %}

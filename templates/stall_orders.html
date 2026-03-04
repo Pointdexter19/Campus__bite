@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📬 Incoming Orders</h2>
+
+{% if orders %}
+{% for order in orders %}
+<div class="card mb-3 shadow-sm">
+    <div class="card-header d-flex justify-content-between">
+        <span><strong>Order #{{ order.id }}</strong>
+              — {{ order.customer.name }} ({{ order.customer.phone }})</span>
+        <span class="badge
+            {% if order.order_status == 'Delivered' %}bg-success
+            {% elif order.order_status == 'Preparing' %}bg-warning text-dark
+            {% elif order.order_status == 'Out for Delivery' %}bg-info
+            {% else %}bg-secondary{% endif %}">
+            {{ order.order_status }}
+        </span>
+    </div>
+    <div class="card-body">
+        <p><strong>Items:</strong>
+            {% for oi in order.items %}
+                {{ oi.menu_item.name }} x{{ oi.quantity }}
+                {% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+        <p><strong>Deliver to:</strong> {{ order.delivery_address }}</p>
+        <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+        <h5 class="text-danger">Total: ₹{{ order.total_price }}</h5>
+
+        <form method="POST" action="/stall/order/update/{{ order.id }}"
+              class="d-flex gap-2 mt-2">
+            <select name="status" class="form-select w-auto">
+                <option value="Placed"
+                    {{ 'selected' if order.order_status == 'Placed' }}>Placed</option>
+                <option value="Preparing"
+                    {{ 'selected' if order.order_status == 'Preparing' }}>Preparing</option>
+                <option value="Out for Delivery"
+                    {{ 'selected' if order.order_status == 'Out for Delivery' }}>
+                    Out for Delivery</option>
+                <option value="Delivered"
+                    {{ 'selected' if order.order_status == 'Delivered' }}>Delivered</option>
+            </select>
+            <button type="submit" class="btn btn-danger">Update</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="text-center py-5">
+    <h4>No orders yet! 📭</h4>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📋 My Orders</h2>
+
+{% if orders %}
+{% for order in orders %}
+<div class="card mb-3 shadow-sm">
+    <div class="card-header d-flex justify-content-between">
+        <span><strong>Order #{{ order.id }}</strong> —
+              {{ order.date_ordered.strftime('%d %b %Y, %I:%M %p') }}</span>
+        <span class="badge
+            {% if order.order_status == 'Delivered' %}bg-success
+            {% elif order.order_status == 'Preparing' %}bg-warning text-dark
+            {% elif order.order_status == 'Out for Delivery' %}bg-info
+            {% else %}bg-secondary{% endif %}">
+            {{ order.order_status }}
+        </span>
+    </div>
+    <div class="card-body">
+        <p><strong>Items:</strong>
+            {% for oi in order.items %}
+                {{ oi.menu_item.name }} x{{ oi.quantity }}
+                {% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+        <p><strong>Deliver to:</strong> {{ order.delivery_address }}</p>
+        <p><strong>Payment:</strong> {{ order.payment_method }}
+           — <span class="text-{{ 'success' if order.payment_status == 'Paid' else 'danger' }}">
+               {{ order.payment_status }}</span></p>
+        <h5 class="text-danger">Total: ₹{{ order.total_price }}</h5>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="text-center py-5">
+    <h4>No orders yet!</h4>
+    <a href="/stalls" class="btn btn-danger">Order Now 🍕</a>
+</div>
+{% endif %}
+{% endblock %}
